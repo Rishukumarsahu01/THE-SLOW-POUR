@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Slow Pour — Artisanal Coffee & Calm Spaces in India</title>
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-cream: #FAF6F0;
+      --bg-oat: #EFE8DE;
+      --bg-card: #FFFFFF;
+      --soft-sand: #E3D5C5;
+      --soft-sage: #C8D5B9;
+      --soft-sage-dark: #3F5237;
+      --soft-apricot: #F2C6A0;
+      --soft-apricot-dark: #A85E32;
+      --soft-lavender: #D8D2E8;
+      --gold-accent: #C59B6D;
+      --gold-dark: #8C6438;
+      --espresso: #281B15;
+      --espresso-deep: #18100C;
+      --roast-mid: #5E4A3E;
+      --muted: #8E7C70;
+      --border-soft: rgba(40, 27, 21, 0.08);
+      --border-hover: rgba(168, 94, 50, 0.32);
+      --shadow-sm: 0 4px 14px rgba(40, 27, 21, 0.04);
+      --shadow-soft: 0 14px 34px -10px rgba(40, 27, 21, 0.08);
+      --shadow-float: 0 24px 50px -12px rgba(40, 27, 21, 0.16);
+      --radius-xl: 26px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 10% 6%, #FDFBF8 0%, var(--bg-cream) 45%, #F5EDE2 100%);
+      color: var(--espresso);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fraunces', Georgia, serif;
+      letter-spacing: -0.025em;
+    }
+
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; color: inherit; }
+
+    /* Scroll progress indicator */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold-accent), var(--soft-apricot-dark), var(--soft-sage-dark), var(--espresso));
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+
+    /* Ambient lighting */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.4;
+      animation: drift 22s ease-in-out infinite alternate;
+    }
+
+    .blob-1 { width: 440px; height: 440px; background: var(--soft-apricot); top: -100px; left: -100px; }
+    .blob-2 { width: 500px; height: 500px; background: var(--soft-sage); top: 32%; right: -140px; animation-delay: -7s; }
+    .blob-3 { width: 380px; height: 380px; background: var(--soft-lavender); bottom: 10%; left: 18%; animation-delay: -14s; }
+
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+      100% { transform: translate(45px, -35px) scale(1.12) rotate(16deg); }
+    }
+
+    .container {
+      width: min(1240px, 92%);
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 14px;
+      z-index: 45;
+      margin: 14px auto 0;
+      width: min(1240px, 92%);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 22px;
+      background: rgba(255, 253, 249, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-soft);
+      transition: all 0.3s var(--ease-spring);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--espresso);
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #FFFDF9, #F3EAE0);
+      border: 1px solid rgba(197, 155, 109, 0.4);
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.9), 0 4px 12px rgba(40, 27, 21, 0.08);
+      transition: transform 0.3s var(--ease-spring);
+    }
+    .brand:hover .brand-mark { transform: scale(1.05) rotate(4deg); }
+
+    .brand-title-group {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-title-group .brand-name {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+    .brand-title-group .brand-tagline {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-link {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--roast-mid);
+      transition: all 0.25s var(--ease-spring);
+      text-decoration: none;
+    }
+    .nav-link:hover {
+      background: var(--bg-oat);
+      color: var(--espresso);
+      transform: translateY(-2px);
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: transform 0.25s var(--ease-spring), box-shadow 0.25s var(--ease-spring), background 0.25s;
+    }
+    .pill-btn:hover { transform: translateY(-2px); }
+    .pill-btn:active { transform: scale(0.96); }
+
+    .btn-soft {
+      background: var(--bg-oat);
+      color: var(--espresso);
+      border: 1px solid var(--border-soft);
+    }
+    .btn-soft:hover { background: #E7DECE; }
+
+    .btn-primary {
+      background: var(--espresso);
+      color: #FFFDF9;
+      box-shadow: 0 8px 22px -6px rgba(40, 27, 21, 0.45);
+    }
+    .btn-primary:hover {
+      background: var(--espresso-deep);
+      box-shadow: 0 14px 28px -6px rgba(40, 27, 21, 0.55);
+    }
+
+    .cart-badge {
+      background: var(--gold-accent);
+      color: #FFFDF9;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      transition: transform 0.3s var(--ease-spring);
+    }
+    .cart-badge.bump { transform: scale(1.4) rotate(10deg); }
+
+    /* Hero Section */
+    .hero {
+      padding: 56px 0 38px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 15px;
+      border-radius: var(--radius-pill);
+      background: rgba(200, 213, 185, 0.4);
+      border: 1px solid rgba(78, 102, 68, 0.25);
+      color: var(--soft-sage-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      animation: fadeUp 0.7s var(--ease-spring) both;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4.6vw, 4.2rem);
+      line-height: 1.08;
+      margin-bottom: 20px;
+      animation: fadeUp 0.8s 0.08s var(--ease-spring) both;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(120deg, var(--gold-dark), var(--soft-apricot-dark), #3F5237);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 7s linear infinite;
+    }
+
+    @keyframes shimmerText {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .hero p {
+      color: var(--roast-mid);
+      font-size: 1.06rem;
+      max-width: 52ch;
+      margin-bottom: 28px;
+      animation: fadeUp 0.8s 0.16s var(--ease-spring) both;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      animation: fadeUp 0.8s 0.24s var(--ease-spring) both;
+    }
+
+    /* Hero Interactive Card */
+    .hero-visual {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      box-shadow: var(--shadow-float);
+      animation: fadeUp 0.9s 0.2s var(--ease-spring) both;
+      transition: transform 0.4s var(--ease-spring);
+    }
+    .hero-visual:hover { transform: translateY(-4px); }
+
+    .pour-animation-box {
+      background: linear-gradient(155deg, #FAF2E8, #ECF2E6 70%, #F3EEF9);
+      border-radius: 20px;
+      padding: 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 18px;
+      border: 1px solid rgba(255,255,255,0.7);
+    }
+
+    .steam-container {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .steam-particle {
+      width: 4px;
+      height: 18px;
+      border-radius: 99px;
+      background: rgba(168, 94, 50, 0.25);
+      animation: steamFloat 2.2s infinite ease-in-out;
+    }
+    .steam-particle:nth-child(2) { animation-delay: 0.4s; height: 24px; }
+    .steam-particle:nth-child(3) { animation-delay: 0.8s; height: 16px; }
+
+    @keyframes steamFloat {
+      0% { transform: translateY(0) scaleY(1); opacity: 0; }
+      50% { opacity: 0.7; }
+      100% { transform: translateY(-24px) scaleY(1.4); opacity: 0; }
+    }
+
+    .pour-stream {
+      width: 4px;
+      height: 48px;
+      margin: 8px auto 6px;
+      border-radius: 99px;
+      background: linear-gradient(to bottom, rgba(168, 94, 50, 0.2), rgba(168, 94, 50, 0.9));
+      animation: pourPulse 1.6s ease-in-out infinite;
+      transform-origin: top center;
+    }
+
+    @keyframes pourPulse {
+      0%, 100% { transform: scaleY(0.8); opacity: 0.6; }
+      50% { transform: scaleY(1.15); opacity: 1; }
+    }
+
+    .cup-emoji {
+      font-size: 3.2rem;
+      display: inline-block;
+      animation: gentleBob 3.8s ease-in-out infinite;
+    }
+
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-7px) rotate(3deg); }
+    }
+
+    .stage-pills {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .stage-btn {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255,255,255,0.8);
+      color: var(--roast-mid);
+      border: 1px solid var(--border-soft);
+      transition: all 0.25s var(--ease-spring);
+    }
+    .stage-btn.active {
+      background: var(--espresso);
+      color: #FFFDF9;
+      transform: scale(1.05);
+      border-color: var(--espresso);
+    }
+
+    .branch-switcher-mini { display: flex; flex-direction: column; gap: 8px; }
+    .branch-switcher-mini label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .branch-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .branch-chip {
+      padding: 10px 8px;
+      border-radius: var(--radius-md);
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-align: center;
+      transition: all 0.25s var(--ease-spring);
+    }
+    .branch-chip.active {
+      background: var(--espresso);
+      color: #FFFDF9;
+      box-shadow: 0 8px 18px -6px rgba(40, 27, 21, 0.4);
+      transform: translateY(-2px);
+      border-color: var(--espresso);
+    }
+
+    /* Section Global */
+    section { padding: 54px 0; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .section-head h2 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); }
+    .section-head p { color: var(--roast-mid); max-width: 56ch; font-size: 0.98rem; }
+
+    /* Menu & Filter Toolbar */
+    .menu-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 12px 18px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .category-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cat-btn {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--roast-mid);
+      transition: all 0.25s var(--ease-spring);
+    }
+    .cat-btn:hover { background: var(--bg-oat); color: var(--espresso); transform: translateY(-1px); }
+    .cat-btn.active {
+      background: var(--soft-sage);
+      color: var(--espresso);
+      box-shadow: 0 6px 14px -6px rgba(78, 102, 68, 0.45);
+    }
+
+    .search-box { position: relative; min-width: 240px; flex: 0 1 290px; }
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-cream);
+      color: var(--espresso);
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .search-box input:focus {
+      border-color: var(--gold-accent);
+      box-shadow: 0 0 0 3px rgba(197, 155, 109, 0.35);
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.9rem;
+      opacity: 0.65;
+    }
+
+    /* Menu Grid & Cards */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 24px;
+    }
+
+    .menu-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.38s var(--ease-spring), box-shadow 0.38s var(--ease-spring), border-color 0.3s;
+      animation: cardPop 0.5s var(--ease-spring) both;
+    }
+
+    @keyframes cardPop {
+      from { opacity: 0.25; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .menu-card:hover {
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: var(--shadow-float);
+      border-color: var(--border-hover);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      height: 195px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--bg-oat), #E6DACB);
+      display: grid;
+      place-items: center;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.65s var(--ease-spring);
+    }
+    .menu-card:hover .card-img-wrap img { transform: scale(1.08); }
+
+    .img-fallback-emoji { font-size: 3.4rem; line-height: 1; }
+
+    .item-tag-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(40, 27, 21, 0.82);
+      backdrop-filter: blur(6px);
+      color: #FFFDF9;
+      letter-spacing: 0.02em;
+    }
+
+    .hotkey-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 253, 249, 0.94);
+      backdrop-filter: blur(8px);
+      color: var(--espresso);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 14px;
+    }
+
+    .item-cat {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-dark);
+      margin-bottom: 4px;
+    }
+
+    .item-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
+    .item-desc { font-size: 0.86rem; color: var(--roast-mid); line-height: 1.5; }
+
+    .card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-soft);
+    }
+
+    .price { font-weight: 800; font-size: 1.12rem; color: var(--espresso); }
+
+    .btn-action-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .add-btn {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-accent);
+      color: #FFFDF9;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: all 0.25s var(--ease-spring);
+    }
+    .add-btn:hover { background: #B38654; transform: scale(1.05); }
+    .add-btn:active { transform: scale(0.94); }
+
+    .custom-btn {
+      padding: 8px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-oat);
+      color: var(--roast-mid);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.25s;
+    }
+    .custom-btn:hover { background: #E1D6C7; color: var(--espresso); }
+
+    /* Branches Section */
+    .branches-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 26px;
+    }
+
+    .branch-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.35s var(--ease-spring), box-shadow 0.35s var(--ease-spring);
+    }
+    .branch-card:hover { transform: translateY(-7px); box-shadow: var(--shadow-float); }
+
+    .branch-img-wrap {
+      height: 220px;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-oat);
+    }
+    .branch-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease-spring);
+    }
+    .branch-card:hover .branch-img-wrap img { transform: scale(1.06); }
+
+    .branch-card-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .city-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--bg-oat);
+      margin-bottom: 8px;
+    }
+
+    .branch-meta { font-size: 0.88rem; color: var(--roast-mid); display: grid; gap: 8px; }
+
+    /* Help & Support */
+    .help-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .faq-list { display: grid; gap: 12px; }
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      padding: 18px 20px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: background 0.2s;
+    }
+    .faq-q:hover { background: rgba(250, 246, 240, 0.6); }
+
+    .faq-a {
+      padding: 0 20px 18px;
+      font-size: 0.9rem;
+      color: var(--roast-mid);
+      display: none;
+      line-height: 1.6;
+    }
+    .faq-item.open .faq-a { display: block; animation: fadeUp 0.3s var(--ease-spring); }
+    .faq-item.open .faq-chev { transform: rotate(180deg); }
+    .faq-chev { transition: transform 0.28s var(--ease-spring); font-size: 0.9rem; }
+
+    .support-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: 14px;
+    }
+
+    .support-card input,
+    .support-card select,
+    .support-card textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-cream);
+      color: var(--espresso);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .support-card input:focus,
+    .support-card select:focus,
+    .support-card textarea:focus {
+      border-color: var(--gold-accent);
+      box-shadow: 0 0 0 3px rgba(197, 155, 109, 0.35);
+    }
+
+    /* Cart Drawer */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 16, 12, 0.45);
+      backdrop-filter: blur(5px);
+      z-index: 70;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(440px, 100vw);
+      height: 100vh;
+      background: #FFFDF9;
+      z-index: 80;
+      box-shadow: -16px 0 45px rgba(24, 16, 12, 0.2);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.4s var(--ease-spring);
+    }
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      animation: fadeUp 0.25s var(--ease-spring);
+    }
+
+    .item-meta-note {
+      font-size: 0.74rem;
+      color: var(--soft-sage-dark);
+      background: rgba(200, 213, 185, 0.45);
+      padding: 2px 7px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      padding: 4px 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-soft);
+    }
+
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--bg-oat);
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s;
+    }
+    .qty-btn:hover { background: #E1D6C7; }
+
+    .drawer-foot {
+      padding: 20px 24px;
+      border-top: 1px solid var(--border-soft);
+      background: var(--bg-cream);
+      display: grid;
+      gap: 12px;
+    }
+
+    .promo-input-row {
+      display: flex;
+      gap: 8px;
+    }
+    .promo-input-row input {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-soft);
+      background: #fff;
+      font-size: 0.82rem;
+      outline: none;
+    }
+
+    .summary-row { display: flex; justify-content: space-between; font-size: 0.92rem; color: var(--roast-mid); }
+    .summary-row.total {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--espresso);
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-soft);
+    }
+
+    /* Modals */
+    .modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.95);
+      width: min(520px, 92vw);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #FFFDF9;
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+      z-index: 95;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s var(--ease-spring);
+    }
+    .modal.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .modal-opt-group { margin-bottom: 18px; }
+    .modal-opt-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .opt-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .opt-chip {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-cream);
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .opt-chip.active {
+      background: var(--espresso);
+      color: #FFFDF9;
+      border-color: var(--espresso);
+    }
+
+    /* Checkout Modal Steps */
+    .checkout-form { display: grid; gap: 14px; }
+    .form-group-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .checkout-form label { font-size: 0.82rem; font-weight: 700; color: var(--roast-mid); }
+    .checkout-form input, .checkout-form select, .checkout-form textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-cream);
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .payment-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .pay-card {
+      border: 1px solid var(--border-soft);
+      padding: 12px 8px;
+      border-radius: 12px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--bg-cream);
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+    .pay-card.active {
+      border-color: var(--gold-dark);
+      background: #F8EFE4;
+      color: var(--gold-dark);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 30px);
+      background: var(--espresso);
+      color: #FFFDF9;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-float);
+      z-index: 110;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.32s var(--ease-spring);
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* Footer */
+    footer {
+      margin-top: 60px;
+      padding: 40px 0 60px;
+      border-top: 1px solid var(--border-soft);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero, .help-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .form-group-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Scroll Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Ambient Blobs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-bar">
+      <a href="#" class="brand">
+        <div class="brand-mark">
+          <!-- Artisanal Monoline SVG Logo -->
+          <svg width="26" height="26" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="46" stroke="#281B15" stroke-width="2.5" stroke-dasharray="3 3" opacity="0.4"/>
+            <circle cx="50" cy="50" r="40" stroke="#C59B6D" stroke-width="1.8"/>
+            <path d="M50 18 C50 18 64 36 64 48 C64 56 57.5 62 50 62 C42.5 62 36 56 36 48 C36 36 50 18 50 18Z" fill="url(#coffeeGrad)"/>
+            <path d="M32 72 C40 68 60 68 68 72" stroke="#281B15" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M38 78 C44 75 56 75 62 78" stroke="#C59B6D" stroke-width="2" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="coffeeGrad" x1="50" y1="18" x2="50" y2="62" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#C59B6D"/>
+                <stop offset="100%" stop-color="#4A3427"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-title-group">
+          <span class="brand-name">The Slow Pour</span>
+          <span class="brand-tagline">Artisanal Roastery & Bar</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#menu" class="nav-link">Menu (20)</a>
+        <a href="#branches" class="nav-link">Spaces</a>
+        <a href="#help" class="nav-link">Help Desk</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="pill-btn btn-soft" id="openHelpBtn" title="Help Center (?)">Help</button>
+        <button class="pill-btn btn-primary" id="openCartBtn" title="Open Cart (C)">
+          <span>Cart</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div>
+        <div class="eyebrow">✦ Single-Origin Indian Microlots & Calm Architecture</div>
+        <h1>Unrushed mornings, <span>poured by hand</span>.</h1>
+        <p>
+          Experience 20 photographed single-origin coffees, slow cold drip towers, ceremony-grade matcha, and fresh French bakes across three mindful Indian spaces.
+        </p>
+        <div class="hero-cta-row">
+          <a href="#menu" class="pill-btn btn-primary" style="text-decoration:none; padding: 12px 24px;">Explore 20 Signatures</a>
+          <a href="#branches" class="pill-btn btn-soft" style="text-decoration:none; padding: 12px 22px;">View Our 3 Cafes</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="pour-animation-box">
+          <div class="steam-container">
+            <span class="steam-particle"></span>
+            <span class="steam-particle"></span>
+            <span class="steam-particle"></span>
+          </div>
+          <div class="pour-stream" aria-hidden="true"></div>
+          <div class="cup-emoji" id="stageEmoji">🫗</div>
+          <div style="font-weight:700; font-size:1.02rem; margin-top:8px;" id="stageTitle">0:00 — 0:45 · Bloom & Degas</div>
+          <div style="font-size:0.84rem; color:var(--roast-mid);" id="stageDesc">Wet grounds at 2x dry coffee mass with 92°C mountain water to vent CO₂.</div>
+          <div style="font-size:0.8rem; color:var(--muted); margin-top:8px;">Current Branch: <strong id="heroBranchLabel">Dehradun · Rajpur Rd</strong></div>
+
+          <div class="stage-pills" id="stagePills">
+            <button class="stage-btn active" data-stage="0">1. Bloom</button>
+            <button class="stage-btn" data-stage="1">2. Spiral Pour</button>
+            <button class="stage-btn" data-stage="2">3. Drawdown</button>
+          </div>
+        </div>
+
+        <div class="branch-switcher-mini">
+          <label>Select Cafe Location for Pickup & Dine-In</label>
+          <div class="branch-pills" id="heroBranchSwitcher">
+            <button class="branch-chip active" data-branch="Dehradun · Rajpur Rd">Dehradun</button>
+            <button class="branch-chip" data-branch="Bengaluru · Indiranagar">Bengaluru</button>
+            <button class="branch-chip" data-branch="Mumbai · Bandra West">Mumbai</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu">
+      <div class="section-head">
+        <div>
+          <h2>The Menu — 20 Signatures</h2>
+          <p>Each recipe is calibrated to order with precise grind micron sizes, water mineral profiles, and fresh bakes.</p>
+        </div>
+      </div>
+
+      <div class="menu-toolbar">
+        <div class="category-tabs" id="categoryTabs">
+          <button class="cat-btn active" data-cat="All">All (20)</button>
+          <button class="cat-btn" data-cat="Pour-Over & Brew">Pour-Over & Brew</button>
+          <button class="cat-btn" data-cat="Signature Lattes">Signature Lattes</button>
+          <button class="cat-btn" data-cat="Teas & Matcha">Teas & Matcha</button>
+          <button class="cat-btn" data-cat="Bakes & Savory">Bakes & Savory</button>
+        </div>
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="menuSearch" placeholder="Search drinks or notes... (press /)" aria-label="Search menu" />
+        </div>
+      </div>
+
+      <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <!-- Branches Section with Dedicated Images -->
+    <section id="branches">
+      <div class="section-head">
+        <div>
+          <h2>Three Calm Spaces Across India</h2>
+          <p>Architecturally grounded in local cedar, shaded courtyard greenery, and coastal clay.</p>
+        </div>
+      </div>
+
+      <div class="branches-grid">
+        <article class="branch-card">
+          <div class="branch-img-wrap">
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80" alt="Dehradun Cafe" loading="lazy" />
+          </div>
+          <div class="branch-card-body">
+            <div>
+              <span class="city-pill">🏔️ Uttarakhand · Himalayan Foothills</span>
+              <h3>Dehradun — Rajpur Road</h3>
+              <p style="color:var(--roast-mid); font-size:0.9rem; margin-top:6px;">
+                Sunlit cedar-and-lime courtyard surrounded by pine breezes, acoustic jazz, and slow manual V60 bars.
+              </p>
+            </div>
+            <div class="branch-meta">
+              <div>📍 214 Rajpur Road, Jakhan, Dehradun 248001</div>
+              <div>🕒 7:30 AM – 9:30 PM Daily</div>
+              <div>📞 +91 135 273 4410</div>
+            </div>
+            <button class="pill-btn btn-soft select-branch-btn" data-branch="Dehradun · Rajpur Rd">Order from Dehradun</button>
+          </div>
+        </article>
+
+        <article class="branch-card">
+          <div class="branch-img-wrap">
+            <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=800&q=80" alt="Bengaluru Cafe" loading="lazy" />
+          </div>
+          <div class="branch-card-body">
+            <div>
+              <span class="city-pill">🌿 Karnataka · Garden Conservatory</span>
+              <h3>Bengaluru — Indiranagar</h3>
+              <p style="color:var(--roast-mid); font-size:0.9rem; margin-top:6px;">
+                Shaded conservatory featuring Chikmagalur micro-lot roasts, Kyoto slow towers, and quiet reading nooks.
+              </p>
+            </div>
+            <div class="branch-meta">
+              <div>📍 12th Main Rd, HAL 2nd Stage, Indiranagar 560038</div>
+              <div>🕒 7:00 AM – 10:30 PM Daily</div>
+              <div>📞 +91 80 4128 9920</div>
+            </div>
+            <button class="pill-btn btn-soft select-branch-btn" data-branch="Bengaluru · Indiranagar">Order from Bengaluru</button>
+          </div>
+        </article>
+
+        <article class="branch-card">
+          <div class="branch-img-wrap">
+            <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80" alt="Mumbai Cafe" loading="lazy" />
+          </div>
+          <div class="branch-card-body">
+            <div>
+              <span class="city-pill">🌊 Maharashtra · Coastal Quarter</span>
+              <h3>Mumbai — Bandra West</h3>
+              <p style="color:var(--roast-mid); font-size:0.9rem; margin-top:6px;">
+                Breezy pastel-plaster corner cafe along Chapel Road serving sea-salt iced cortados and warm pastries.
+              </p>
+            </div>
+            <div class="branch-meta">
+              <div>📍 18 Chapel Road, Ranwar, Bandra West 400050</div>
+              <div>🕒 8:00 AM – 11:00 PM Daily</div>
+              <div>📞 +91 22 2640 7731</div>
+            </div>
+            <button class="pill-btn btn-soft select-branch-btn" data-branch="Mumbai · Bandra West">Order from Mumbai</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Help & Barista Desk -->
+    <section id="help">
+      <div class="section-head">
+        <div>
+          <h2>Help Center & Barista Desk</h2>
+          <p>Everything you need to know about brewing parameters, dietary options, and pickup timings.</p>
+        </div>
+      </div>
+
+      <div class="help-grid">
+        <div class="faq-list" id="faqList">
+          <div class="faq-item open">
+            <button class="faq-q">
+              <span>How long does a manual pour-over take to brew?</span>
+              <span class="faq-chev">⌄</span>
+            </button>
+            <div class="faq-a">
+              Each V60 or Kalita pour-over is ground and poured to order in 4–6 minutes to ensure optimal degassing and balanced floral sweetness.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">
+              <span>Do you carry house oat, almond, and soy milk?</span>
+              <span class="faq-chev">⌄</span>
+            </button>
+            <div class="faq-a">
+              Yes! Barista-grade oat, organic almond, and unsweetened soy milk are stocked fresh daily across Dehradun, Bengaluru, and Mumbai.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">
+              <span>Can I schedule orders for future pickup?</span>
+              <span class="faq-chev">⌄</span>
+            </button>
+            <div class="faq-a">
+              Yes. During checkout, you can specify your pickup window (ASAP, +15m, +30m, or Dine-In table service).
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">
+              <span>Are there hotkeys enabled on this page?</span>
+              <span class="faq-chev">⌄</span>
+            </button>
+            <div class="faq-a">
+              Press <strong>1–9</strong> or <strong>0</strong> to quickly add signatures 1–10, <strong>/</strong> to search, <strong>C</strong> to view your cart, and <strong>?</strong> to jump straight to support.
+            </div>
+          </div>
+        </div>
+
+        <form class="support-card" id="helpForm">
+          <h3 style="font-size:1.25rem;">Barista Direct Line</h3>
+          <p style="font-size:0.86rem; color:var(--roast-mid);">Have questions about whole bean bags, tasting flights, or catering?</p>
+          <select id="helpBranch" aria-label="Select branch for support">
+            <option value="Dehradun · Rajpur Rd">Dehradun · Rajpur Rd</option>
+            <option value="Bengaluru · Indiranagar">Bengaluru · Indiranagar</option>
+            <option value="Mumbai · Bandra West">Mumbai · Bandra West</option>
+          </select>
+          <input type="text" id="helpName" placeholder="Your name" required />
+          <input type="email" id="helpEmail" placeholder="Email for reply" required />
+          <textarea id="helpMsg" rows="3" placeholder="How can our baristas assist you?" required></textarea>
+          <button type="submit" class="pill-btn btn-primary" style="justify-content:center;">Send Inquiry</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>The Slow Pour</strong> · Single-Origin Coffee · Dehradun · Bengaluru · Mumbai · Handcrafted with care.
+    </div>
+  </footer>
+
+  <!-- Drawer & Backdrop -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Cart Drawer -->
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping Cart">
+    <div class="drawer-head">
+      <div>
+        <h3 style="font-size:1.25rem;">Your Cart</h3>
+        <div style="font-size:0.82rem; color:var(--muted);" id="drawerBranchText">Branch: Dehradun · Rajpur Rd</div>
+      </div>
+      <button class="pill-btn btn-soft" id="closeCartBtn">✕</button>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer"></div>
+
+    <div class="drawer-foot">
+      <div class="promo-input-row">
+        <input type="text" id="promoCodeInput" placeholder="Promo code (try SLOWPOUR10)" />
+        <button class="pill-btn btn-soft" id="applyPromoBtn">Apply</button>
+      </div>
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">₹0</span>
+      </div>
+      <div class="summary-row" id="discountRow" style="display:none; color:var(--soft-sage-dark);">
+        <span>Discount (10%)</span>
+        <span id="cartDiscount">-₹0</span>
+      </div>
+      <div class="summary-row">
+        <span>GST (5%)</span>
+        <span id="cartTax">₹0</span>
+      </div>
+      <div class="summary-row total">
+        <span>Total</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+      <button class="pill-btn btn-primary" id="openCheckoutModalBtn" style="justify-content:center; padding:12px;">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Item Customizer Modal -->
+  <div class="modal" id="customizerModal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div>
+        <h3 id="modalItemTitle">Customize Drink</h3>
+        <div style="font-size:0.84rem; color:var(--muted);" id="modalItemBasePrice">₹0</div>
+      </div>
+      <button class="pill-btn btn-soft" id="closeCustomModalBtn">✕</button>
+    </div>
+
+    <div class="modal-opt-group">
+      <label>Milk Choice</label>
+      <div class="opt-pills" id="milkOptions">
+        <button class="opt-chip active" data-type="milk" data-val="Whole Milk (Dairy)" data-extra="0">Whole Milk (+₹0)</button>
+        <button class="opt-chip" data-type="milk" data-val="Oat Milk" data-extra="45">Oat Milk (+₹45)</button>
+        <button class="opt-chip" data-type="milk" data-val="Almond Milk" data-extra="40">Almond (+₹40)</button>
+        <button class="opt-chip" data-type="milk" data-val="Soy Milk" data-extra="30">Soy (+₹30)</button>
+      </div>
+    </div>
+
+    <div class="modal-opt-group">
+      <label>Temperature / Ice</label>
+      <div class="opt-pills" id="tempOptions">
+        <button class="opt-chip active" data-type="temp" data-val="Hot (Standard)">Hot (Standard)</button>
+        <button class="opt-chip" data-type="temp" data-val="Iced over crystal block">Iced Block</button>
+        <button class="opt-chip" data-type="temp" data-val="Less Ice">Less Ice</button>
+      </div>
+    </div>
+
+    <div class="modal-opt-group">
+      <label>Sweetness</label>
+      <div class="opt-pills" id="sweetOptions">
+        <button class="opt-chip active" data-type="sweet" data-val="Normal Sweetness">Regular</button>
+        <button class="opt-chip" data-type="sweet" data-val="Half Sweet">50% Sweet</button>
+        <button class="opt-chip" data-type="sweet" data-val="Zero Sugar / Unsweetened">Unsweetened</button>
+      </div>
+    </div>
+
+    <button class="pill-btn btn-primary" id="confirmCustomAddBtn" style="width:100%; justify-content:center; padding:12px; margin-top:8px;">Add Custom Order to Cart</button>
+  </div>
+
+  <!-- Advanced Checkout Modal -->
+  <div class="modal" id="checkoutModal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div>
+        <h3>Confirm & Place Pickup Order</h3>
+        <div style="font-size:0.84rem; color:var(--muted);" id="checkoutModalBranch">Branch: Dehradun · Rajpur Rd</div>
+      </div>
+      <button class="pill-btn btn-soft" id="closeCheckoutModalBtn">✕</button>
+    </div>
+
+    <form class="checkout-form" id="checkoutForm">
+      <div class="form-group-2">
+        <div>
+          <label>Full Name</label>
+          <input type="text" id="custName" placeholder="e.g. Ananya Sen" required />
+        </div>
+        <div>
+          <label>Phone Number (for SMS token)</label>
+          <input type="tel" id="custPhone" placeholder="+91 98765 43210" required />
+        </div>
+      </div>
+
+      <div class="form-group-2">
+        <div>
+          <label>Pickup Timing</label>
+          <select id="pickupTime">
+            <option value="ASAP (Ready in 10-15 mins)">ASAP (10–15 mins)</option>
+            <option value="In 30 Minutes">In 30 Minutes</option>
+            <option value="In 1 Hour">In 1 Hour</option>
+            <option value="Dine-In Table Order">Dine-In Table Order</option>
+          </select>
+        </div>
+        <div>
+          <label>Special Instructions</label>
+          <input type="text" id="custNotes" placeholder="e.g. Extra hot, double cup" />
+        </div>
+      </div>
+
+      <div>
+        <label>Payment Method</label>
+        <div class="payment-options" id="payMethodGroup">
+          <div class="pay-card active" data-method="UPI (GPay / PhonePe / Paytm)">📱 UPI / QR</div>
+          <div class="pay-card" data-method="Card on Pickup">💳 Card Terminal</div>
+          <div class="pay-card" data-method="Pay at Barista Counter">💵 Cash at Bar</div>
+        </div>
+      </div>
+
+      <div style="background:var(--bg-cream); padding:14px; border-radius:12px; margin-top:4px;">
+        <div style="display:flex; justify-content:space-between; font-weight:700;">
+          <span>Payable Amount:</span>
+          <span id="checkoutPayableTotal">₹0</span>
+        </div>
+      </div>
+
+      <button type="submit" class="pill-btn btn-primary" style="justify-content:center; padding:14px; font-size:0.95rem;">
+        Complete Order & Generate Token
+      </button>
+    </form>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Application Logic -->
+  <script>
+    // Curated, dish-accurate photography for all 20 artisanal menu items
+    const MENU_ITEMS = [
+      {
+        id: 1,
+        name: "Ratnagiri Estate V60",
+        cat: "Pour-Over & Brew",
+        price: 290,
+        tag: "Microlot",
+        emoji: "🫗",
+        img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=700&q=80",
+        desc: "Clean, washed microlot hand-dripped through V60 paper with notes of white peach, honey, and jasmine."
+      },
+      {
+        id: 2,
+        name: "Araku Valley Kalita Wave",
+        cat: "Pour-Over & Brew",
+        price: 310,
+        tag: "Flat-Bed Drip",
+        emoji: "☕",
+        img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=80",
+        desc: "High-grown Eastern Ghats filter brew displaying dark cacao, clementine zest, and toasted hazelnut."
+      },
+      {
+        id: 3,
+        name: "18-Hour Slow Cold Brew",
+        cat: "Pour-Over & Brew",
+        price: 260,
+        tag: "Chilled",
+        emoji: "🧊",
+        img: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=700&q=80",
+        desc: "Slow steeped at 4°C with Chikmagalur peaberry for velvety dark chocolate sweetness and zero bitterness."
+      },
+      {
+        id: 4,
+        name: "Kyoto Drip Ice Tower",
+        cat: "Pour-Over & Brew",
+        price: 340,
+        tag: "Slow Craft",
+        emoji: "💧",
+        img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80",
+        desc: "Single-drop cold extraction through mineralized ice water, creating a dense, winey liqueur finish."
+      },
+      {
+        id: 5,
+        name: "AeroPress Crisp Black",
+        cat: "Pour-Over & Brew",
+        price: 240,
+        tag: "Pressure Brew",
+        emoji: "⚡",
+        img: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=700&q=80",
+        desc: "Inverted pressure extraction highlighting vibrant wild berry acidity and a clean, tea-like mouthfeel."
+      },
+      {
+        id: 6,
+        name: "Cardamom Jaggery Latte",
+        cat: "Signature Lattes",
+        price: 270,
+        tag: "House Special",
+        emoji: "🌿",
+        img: "https://images.unsplash.com/photo-1570968915860-54d5c301fc9f?auto=format&fit=crop&w=700&q=80",
+        desc: "Double shot espresso folded into organic Kolhapur jaggery and stone-crushed green cardamom."
+      },
+      {
+        id: 7,
+        name: "Sea Salt Oat Cortado",
+        cat: "Signature Lattes",
+        price: 265,
+        tag: "Vegan",
+        emoji: "🧂",
+        img: "https://images.unsplash.com/photo-151059098-f4fdc6d0ff04?auto=format&fit=crop&w=700&q=80",
+        desc: "Equal balance of ristretto espresso and textured oat milk dusted with hand-harvested flaky sea salt."
+      },
+      {
+        id: 8,
+        name: "Rose & Pistachio Cloud",
+        cat: "Signature Lattes",
+        price: 300,
+        tag: "Signature",
+        emoji: "🌹",
+        img: "https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=700&q=80",
+        desc: "Iced latte topped with aerated Damascus rose cold foam and roasted crushed Iranian pistachios."
+      },
+      {
+        id: 9,
+        name: "Toasted Ceylon Flat White",
+        cat: "Signature Lattes",
+        price: 255,
+        tag: "Smooth",
+        emoji: "🤎",
+        img: "https://images.unsplash.com/photo-1577968897966-3d4325b36b61?auto=format&fit=crop&w=700&q=80",
+        desc: "Silkily textured microfoam over double espresso dusted with freshly grated Ceylon cinnamon bark."
+      },
+      {
+        id: 10,
+        name: "Orange Blossom Tonic Espresso",
+        cat: "Signature Lattes",
+        price: 285,
+        tag: "Sparkling",
+        emoji: "🍊",
+        img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=80",
+        desc: "Botanical Indian tonic and wild orange blossom essence topped with a floating espresso crown."
+      },
+      {
+        id: 11,
+        name: "Uji Ceremonial Matcha Latte",
+        cat: "Teas & Matcha",
+        price: 320,
+        tag: "First Harvest",
+        emoji: "🍵",
+        img: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=700&q=80",
+        desc: "Stone-ground ceremonial green tea from Kyoto, whisked by bamboo chasen over velvety steamed milk."
+      },
+      {
+        id: 12,
+        name: "Iced Yuzu Matcha Spritz",
+        cat: "Teas & Matcha",
+        price: 330,
+        tag: "Refreshing",
+        emoji: "🍋",
+        img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=700&q=80",
+        desc: "Vibrant emerald ceremonial matcha layered over Japanese yuzu citrus elixir and artisanal soda."
+      },
+      {
+        id: 13,
+        name: "Kangra First Flush Tea",
+        cat: "Teas & Matcha",
+        price: 220,
+        tag: "Single Estate",
+        emoji: "🍃",
+        img: "https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=700&q=80",
+        desc: "Rare spring plucking from Himachal Pradesh, hand-steeped gently for sweet muscatel clarity."
+      },
+      {
+        id: 14,
+        name: "Masala Chai Slow Simmer",
+        cat: "Teas & Matcha",
+        price: 190,
+        tag: "Traditional",
+        emoji: "🫖",
+        img: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=700&q=80",
+        desc: "Robust Assam golden broken leaves slow simmered with ginger root, green cardamom, cloves, and milk."
+      },
+      {
+        id: 15,
+        name: "Hibiscus Chamomile Cooler",
+        cat: "Teas & Matcha",
+        price: 230,
+        tag: "Caffeine-Free",
+        emoji: "🌺",
+        img: "https://images.unsplash.com/photo-1497534446932-c925b458314e?auto=format&fit=crop&w=700&q=80",
+        desc: "Ruby red tart hibiscus flowers infused cold with soothing whole Egyptian chamomile buds."
+      },
+      {
+        id: 16,
+        name: "Brown Butter Croissant",
+        cat: "Bakes & Savory",
+        price: 235,
+        tag: "Fresh Baked",
+        emoji: "🥐",
+        img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80",
+        desc: "72-hour laminated French pastry glazed with nutty browned butter and sea salt crystals."
+      },
+      {
+        id: 17,
+        name: "Roasted Garlic Sourdough Toast",
+        cat: "Bakes & Savory",
+        price: 250,
+        tag: "Artisanal",
+        emoji: "🍞",
+        img: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=700&q=80",
+        desc: "Naturally leavened wild sourdough slice topped with slow-roasted confit garlic, herbs, and olive oil."
+      },
+      {
+        id: 18,
+        name: "Almond Frangipane Danish",
+        cat: "Bakes & Savory",
+        price: 260,
+        tag: "Pastry",
+        emoji: "🥧",
+        img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80",
+        desc: "Caramelized flaky pastry crown filled with sweet roasted almond frangipane and toasted flakes."
+      },
+      {
+        id: 19,
+        name: "Spiced Banana Walnut Loaf",
+        cat: "Bakes & Savory",
+        price: 210,
+        tag: "Warm Slice",
+        emoji: "🍌",
+        img: "https://images.unsplash.com/photo-1607958996333-41aef7caefaa?auto=format&fit=crop&w=700&q=80",
+        desc: "Moist heirloom banana bread infused with cinnamon, nutmeg, and crunchy roasted Kashmir walnuts."
+      },
+      {
+        id: 20,
+        name: "Ricotta & Fig Brioche Tartine",
+        cat: "Bakes & Savory",
+        price: 295,
+        tag: "Gourmet",
+        emoji: "🫐",
+        img: "https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=700&q=80",
+        desc: "Whipped whole milk ricotta, fresh mission figs, and raw mountain honey on golden toasted brioche."
+      }
+    ];
+
+    const BREW_STAGES = [
+      { emoji: "🫗", title: "0:00 — 0:45 · Bloom & Degas", desc: "Wet grounds at 2x dry coffee mass with 92°C mountain water to vent CO₂." },
+      { emoji: "🌀", title: "0:45 — 2:15 · Concentric Spiral Pour", desc: "Slow, steady pours from center outward, maintaining a consistent water bed temperature." },
+      { emoji: "✨", title: "2:15 — 3:30 · Clean Drawdown", desc: "Even suction through natural paper filter ensuring balanced sweetness and floral clarity." }
+    ];
+
+    // Safe LocalStorage Helper
+    function loadSavedCart() {
+      try {
+        const raw = localStorage.getItem("slow_pour_cart");
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    // State management
+    const state = {
+      category: "All",
+      search: "",
+      branch: localStorage.getItem("slow_pour_branch") || "Dehradun · Rajpur Rd",
+      cart: loadSavedCart(),
+      promoApplied: false,
+      activeCustomItem: null,
+      paymentMethod: "UPI (GPay / PhonePe / Paytm)"
+    };
+
+    // DOM Elements
+    const menuGrid = document.getElementById("menuGrid");
+    const categoryTabs = document.getElementById("categoryTabs");
+    const menuSearch = document.getElementById("menuSearch");
+    const cartCount = document.getElementById("cartCount");
+    const cartDrawer = document.getElementById("cartDrawer");
+    const backdrop = document.getElementById("backdrop");
+    const cartItemsContainer = document.getElementById("cartItemsContainer");
+    const toast = document.getElementById("toast");
+    const customizerModal = document.getElementById("customizerModal");
+    const checkoutModal = document.getElementById("checkoutModal");
+
+    function saveCartState() {
+      try {
+        localStorage.setItem("slow_pour_cart", JSON.stringify(state.cart));
+        localStorage.setItem("slow_pour_branch", state.branch);
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+
+    // Render Menu Items
+    function renderMenu() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = MENU_ITEMS.filter(item => {
+        const matchCat = state.category === "All" || item.cat === state.category;
+        const matchText = !q || item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      if (!filtered.length) {
+        menuGrid.innerHTML = `
+          <div style="grid-column:1/-1; text-align:center; padding:48px 20px; background:#fff; border-radius:24px; color:var(--roast-mid);">
+            <div style="font-size:2rem; margin-bottom:8px;">☕</div>
+            <strong>No creations match "${state.search}".</strong>
+            <p style="font-size:0.88rem; margin-top:4px;">Try searching for "matcha", "croissant", or "v60".</p>
+          </div>
+        `;
+        return;
+      }
+
+      menuGrid.innerHTML = filtered.map((item, i) => `
+        <article class="menu-card" style="animation-delay:${Math.min(i * 25, 250)}ms">
+          <div>
+            <div class="card-img-wrap">
+              <img src="${item.img}" alt="${item.name}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <span class="img-fallback-emoji" style="display:none;">${item.emoji}</span>
+              <span class="item-tag-badge">${item.tag}</span>
+              <span class="hotkey-badge">#${item.id}</span>
+            </div>
+            <div class="card-body">
+              <div>
+                <div class="item-cat">${item.cat}</div>
+                <h3 class="item-title">${item.name}</h3>
+                <p class="item-desc">${item.desc}</p>
+              </div>
+              <div class="card-bottom">
+                <span class="price">₹${item.price}</span>
+                <div class="btn-action-group">
+                  <button class="custom-btn" onclick="openCustomizer(${item.id})" title="Customize Options">⚙</button>
+                  <button class="add-btn" onclick="quickAddToCart(${item.id})">+ Add</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // Quick add to cart
+    window.quickAddToCart = function(id) {
+      const item = MENU_ITEMS.find(m => m.id === id);
+      if (!item) return;
+
+      const cartId = `${item.id}-std`;
+      const existing = state.cart.find(c => c.cartId === cartId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({
+          cartId,
+          id: item.id,
+          name: item.name,
+          price: item.price,
+          qty: 1,
+          customNote: "Standard Preparation"
+        });
+      }
+
+      triggerCartBounce();
+      saveCartState();
+      renderCart();
+      showToast(`Added ${item.name} (₹${item.price})`);
+    };
+
+    // Open Customizer
+    window.openCustomizer = function(id) {
+      const item = MENU_ITEMS.find(m => m.id === id);
+      if (!item) return;
+      state.activeCustomItem = item;
+
+      document.getElementById("modalItemTitle").textContent = item.name;
+      document.getElementById("modalItemBasePrice").textContent = `Base price: ₹${item.price}`;
+
+      document.querySelectorAll(".modal-opt-group .opt-chip").forEach(chip => {
+        chip.classList.remove("active");
+      });
+      document.querySelector("#milkOptions .opt-chip").classList.add("active");
+      document.querySelector("#tempOptions .opt-chip").classList.add("active");
+      document.querySelector("#sweetOptions .opt-chip").classList.add("active");
+
+      customizerModal.classList.add("open");
+      backdrop.classList.add("open");
+    };
+
+    function triggerCartBounce() {
+      cartCount.classList.add("bump");
+      setTimeout(() => cartCount.classList.remove("bump"), 300);
+    }
+
+    // Update quantity
+    window.updateQty = function(cartId, delta) {
+      const idx = state.cart.findIndex(c => c.cartId === cartId);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      saveCartState();
+      renderCart();
+    };
+
+    // Calculate totals
+    function calculateTotals() {
+      const subtotal = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const discount = state.promoApplied ? Math.round(subtotal * 0.10) : 0;
+      const taxable = subtotal - discount;
+      const tax = Math.round(taxable * 0.05);
+      const total = taxable + tax;
+      return { subtotal, discount, tax, total };
+    }
+
+    // Render Cart Drawer
+    function renderCart() {
+      const totalQty = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      cartCount.textContent = totalQty;
+      document.getElementById("drawerBranchText").textContent = `Branch: ${state.branch}`;
+
+      if (!state.cart.length) {
+        cartItemsContainer.innerHTML = `
+          <div style="text-align:center; padding:48px 16px; color:var(--muted);">
+            <div style="font-size:2.2rem; margin-bottom:8px;">☕</div>
+            <strong>Your slow pour cart is peaceful.</strong>
+            <p style="font-size:0.84rem; margin-top:4px;">Tap any item or press 1–9 to add signatures.</p>
+          </div>
+        `;
+        document.getElementById("cartSubtotal").textContent = "₹0";
+        document.getElementById("cartTax").textContent = "₹0";
+        document.getElementById("cartTotal").textContent = "₹0";
+        document.getElementById("discountRow").style.display = "none";
+        return;
+      }
+
+      cartItemsContainer.innerHTML = state.cart.map(item => `
+        <div class="cart-item">
+          <div>
+            <div style="font-weight:700; font-size:0.94rem;">${item.name}</div>
+            <div style="font-size:0.82rem; color:var(--muted);">₹${item.price} each</div>
+            <div class="item-meta-note">${item.customNote}</div>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="updateQty('${item.cartId}', -1)" aria-label="Decrease quantity">−</button>
+            <span style="font-weight:700; font-size:0.88rem; min-width:18px; text-align:center;">${item.qty}</span>
+            <button class="qty-btn" onclick="updateQty('${item.cartId}', 1)" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+      `).join("");
+
+      const { subtotal, discount, tax, total } = calculateTotals();
+
+      document.getElementById("cartSubtotal").textContent = `₹${subtotal}`;
+      document.getElementById("cartTax").textContent = `₹${tax}`;
+      document.getElementById("cartTotal").textContent = `₹${total}`;
+
+      if (state.promoApplied) {
+        document.getElementById("discountRow").style.display = "flex";
+        document.getElementById("cartDiscount").textContent = `-₹${discount}`;
+      } else {
+        document.getElementById("discountRow").style.display = "none";
+      }
+    }
+
+    function setDrawer(open) {
+      cartDrawer.classList.toggle("open", open);
+      backdrop.classList.toggle("open", open);
+    }
+
+    function setBranch(branchName, silent = false) {
+      state.branch = branchName;
+      document.getElementById("heroBranchLabel").textContent = branchName;
+      document.getElementById("helpBranch").value = branchName;
+      document.getElementById("checkoutModalBranch").textContent = `Branch: ${branchName}`;
+
+      document.querySelectorAll("#heroBranchSwitcher .branch-chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.branch === branchName);
+      });
+
+      saveCartState();
+      renderCart();
+      if (!silent) showToast(`Pickup space set: ${branchName}`);
+    }
+
+    // Event Listeners: Customizer Chips
+    document.querySelectorAll(".opt-pills").forEach(pillGroup => {
+      pillGroup.addEventListener("click", e => {
+        const chip = e.target.closest(".opt-chip");
+        if (!chip) return;
+        pillGroup.querySelectorAll(".opt-chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+      });
+    });
+
+    // Confirm Custom Add
+    document.getElementById("confirmCustomAddBtn").addEventListener("click", () => {
+      if (!state.activeCustomItem) return;
+
+      const item = state.activeCustomItem;
+      const milkChip = document.querySelector("#milkOptions .opt-chip.active");
+      const tempChip = document.querySelector("#tempOptions .opt-chip.active");
+      const sweetChip = document.querySelector("#sweetOptions .opt-chip.active");
+
+      const extraCost = Number(milkChip.dataset.extra || 0);
+      const unitPrice = item.price + extraCost;
+      const note = `${milkChip.dataset.val} · ${tempChip.dataset.val} · ${sweetChip.dataset.val}`;
+      const cartId = `${item.id}-${milkChip.dataset.val}-${tempChip.dataset.val}-${sweetChip.dataset.val}`;
+
+      const existing = state.cart.find(c => c.cartId === cartId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({
+          cartId,
+          id: item.id,
+          name: item.name,
+          price: unitPrice,
+          qty: 1,
+          customNote: note
+        });
+      }
+
+      customizerModal.classList.remove("open");
+      backdrop.classList.remove("open");
+      triggerCartBounce();
+      saveCartState();
+      renderCart();
+      showToast(`Added custom ${item.name} (₹${unitPrice})`);
+    });
+
+    document.getElementById("closeCustomModalBtn").addEventListener("click", () => {
+      customizerModal.classList.remove("open");
+      backdrop.classList.remove("open");
+    });
+
+    // Promo Code
+    document.getElementById("applyPromoBtn").addEventListener("click", () => {
+      const code = document.getElementById("promoCodeInput").value.trim().toUpperCase();
+      if (code === "SLOWPOUR10") {
+        state.promoApplied = true;
+        renderCart();
+        showToast("Promo SLOWPOUR10 applied! 10% off.");
+      } else {
+        showToast("Invalid code. Try SLOWPOUR10 for 10% off.");
+      }
+    });
+
+    // Checkout Flow
+    document.getElementById("openCheckoutModalBtn").addEventListener("click", () => {
+      if (!state.cart.length) {
+        showToast("Your cart is empty. Add a drink first!");
+        return;
+      }
+      const { total } = calculateTotals();
+      document.getElementById("checkoutPayableTotal").textContent = `₹${total}`;
+      setDrawer(false);
+      checkoutModal.classList.add("open");
+      backdrop.classList.add("open");
+    });
+
+    document.getElementById("closeCheckoutModalBtn").addEventListener("click", () => {
+      checkoutModal.classList.remove("open");
+      backdrop.classList.remove("open");
+    });
+
+    // Payment Selection
+    document.getElementById("payMethodGroup").addEventListener("click", e => {
+      const card = e.target.closest(".pay-card");
+      if (!card) return;
+      document.querySelectorAll(".pay-card").forEach(c => c.classList.remove("active"));
+      card.classList.add("active");
+      state.paymentMethod = card.dataset.method;
+    });
+
+    // Place Order Form Submit
+    document.getElementById("checkoutForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const time = document.getElementById("pickupTime").value;
+      const { total } = calculateTotals();
+      const token = "SLP-" + Math.floor(1000 + Math.random() * 9000);
+
+      // Reset
+      state.cart = [];
+      state.promoApplied = false;
+      saveCartState();
+      renderCart();
+      checkoutModal.classList.remove("open");
+      backdrop.classList.remove("open");
+
+      // Success feedback
+      alert(`✦ Order Confirmed!\n\nToken: ${token}\nGuest: ${name} (${phone})\nLocation: ${state.branch}\nTiming: ${time}\nTotal: ₹${total}\nPayment: ${state.paymentMethod}\n\nOur baristas are preparing your brew.`);
+      showToast(`Order placed: Token ${token}`);
+    });
+
+    // Brew Stage Switcher
+    document.getElementById("stagePills").addEventListener("click", e => {
+      const btn = e.target.closest(".stage-btn");
+      if (!btn) return;
+      document.querySelectorAll(".stage-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const s = BREW_STAGES[Number(btn.dataset.stage)];
+      document.getElementById("stageEmoji").textContent = s.emoji;
+      document.getElementById("stageTitle").textContent = s.title;
+      document.getElementById("stageDesc").textContent = s.desc;
+    });
+
+    // Category Tabs
+    categoryTabs.addEventListener("click", e => {
+      const btn = e.target.closest(".cat-btn");
+      if (!btn) return;
+      categoryTabs.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.category = btn.dataset.cat;
+      renderMenu();
+    });
+
+    // Menu Search
+    menuSearch.addEventListener("input", e => {
+      state.search = e.target.value;
+      renderMenu();
+    });
+
+    // Branch Select Buttons
+    document.querySelectorAll("#heroBranchSwitcher .branch-chip, .select-branch-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setBranch(btn.dataset.branch);
+        if (btn.classList.contains("select-branch-btn")) setDrawer(true);
+      });
+    });
+
+    // Cart Drawer Toggle
+    document.getElementById("openCartBtn").addEventListener("click", () => setDrawer(true));
+    document.getElementById("closeCartBtn").addEventListener("click", () => setDrawer(false));
+    backdrop.addEventListener("click", () => {
+      setDrawer(false);
+      customizerModal.classList.remove("open");
+      checkoutModal.classList.remove("open");
+    });
+
+    // FAQ Accordion
+    document.querySelectorAll(".faq-q").forEach(btn => {
+      btn.addEventListener("click", () => {
+        btn.parentElement.classList.toggle("open");
+      });
+    });
+
+    // Support Form
+    document.getElementById("helpForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const b = document.getElementById("helpBranch").value;
+      showToast(`Inquiry dispatched to ${b} Barista Desk!`);
+      e.target.reset();
+    });
+
+    document.getElementById("openHelpBtn").addEventListener("click", () => {
+      document.getElementById("help").scrollIntoView({ behavior: "smooth" });
+    });
+
+    // Keyboard Shortcuts
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        setDrawer(false);
+        customizerModal.classList.remove("open");
+        checkoutModal.classList.remove("open");
+        return;
+      }
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+      if (e.key === "/") { e.preventDefault(); menuSearch.focus(); return; }
+      if (/^[1-9]$/.test(e.key)) { quickAddToCart(Number(e.key)); return; }
+      if (e.key === "0") { quickAddToCart(10); return; }
+      if (e.key.toLowerCase() === "c") { setDrawer(!cartDrawer.classList.contains("open")); return; }
+      if (e.key === "?") { document.getElementById("help").scrollIntoView({ behavior: "smooth" }); }
+    });
+
+    // Scroll Progress
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? (window.scrollY / h) * 100 : 0;
+      document.getElementById("scrollProgress").style.width = `${pct}%`;
+    });
+
+    // Initial Load
+    setBranch(state.branch, true);
+    renderMenu();
+    renderCart();
+  </script>
+</body>
+</html>
